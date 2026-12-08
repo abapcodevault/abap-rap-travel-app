@@ -1,0 +1,35 @@
+managed implementation in class zbp_r_travel_acv unique;
+strict ( 2 );
+
+define behavior for ZR_Travel_ACV alias Travel
+persistent table ztravel_acv
+lock master
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) TravelUUID;
+  field ( readonly ) OverallStatus, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) CustomerID, BeginDate, EndDate;
+
+  action acceptTravel result [1] $self;
+  validation validateDates on save { create; field BeginDate, EndDate; }
+
+  mapping for ztravel_acv
+  {
+    TravelUUID         = travel_uuid;
+    TravelID           = travel_id;
+    AgencyID           = agency_id;
+    CustomerID         = customer_id;
+    BeginDate          = begin_date;
+    EndDate            = end_date;
+    TotalPrice         = total_price;
+    CurrencyCode       = currency_code;
+    OverallStatus      = overall_status;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}

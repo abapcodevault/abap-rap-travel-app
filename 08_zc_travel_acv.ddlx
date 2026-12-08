@@ -1,0 +1,42 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: { typeName: 'Travel', typeNamePlural: 'Travels',
+                  title: { type: #STANDARD, value: 'TravelID' } }
+annotate entity ZC_Travel_ACV with
+{
+  @UI.facet: [ { id: 'Travel', purpose: #STANDARD,
+                type: #IDENTIFICATION_REFERENCE, label: 'Travel', position: 10 } ]
+  @UI.hidden: true
+  TravelUUID;
+
+  @UI: { lineItem: [ { position: 10 } ], identification: [ { position: 10 } ],
+        selectionField: [ { position: 10 } ] }
+  TravelID;
+
+  @UI: { lineItem: [ { position: 20 } ], identification: [ { position: 20 } ] }
+  AgencyID;
+
+  @UI: { lineItem: [ { position: 30 } ], identification: [ { position: 30 } ],
+        selectionField: [ { position: 20 } ] }
+  CustomerID;
+
+  @UI: { lineItem: [ { position: 40 } ], identification: [ { position: 40 } ] }
+  BeginDate;
+
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ] }
+  EndDate;
+
+  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ] }
+  TotalPrice;
+
+  @UI: { lineItem:       [ { position: 70 },
+                          { type: #FOR_ACTION, dataAction: 'acceptTravel', label: 'Accept' } ],
+        identification: [ { position: 70 },
+                          { type: #FOR_ACTION, dataAction: 'acceptTravel', label: 'Accept' } ] }
+  OverallStatus;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+}
